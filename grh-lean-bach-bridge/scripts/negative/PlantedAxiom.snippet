@@ -1,0 +1,5 @@
+
+-- Negative test (appended to a copy of scripts/Axioms.lean): a planted extra axiom.
+axiom GrhBachBridge.plantedAxiom : (1100 : ℝ) = 2
+theorem GrhBachBridge.planted_axiom : GrhBachBridge.cBridge = 2 := GrhBachBridge.plantedAxiom
+#print axioms GrhBachBridge.planted_axiom

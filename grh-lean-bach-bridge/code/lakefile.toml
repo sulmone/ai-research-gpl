@@ -1,0 +1,75 @@
+# grh-lean-bach-bridge, a folder of github.com/sulmone/ai-research-gpl. The work as a whole is
+# GPL-3.0 (see ../NOTICE for the license of each file; this file: GPL-3.0-or-later). It discharges the analytic hypothesis of
+# grh-lean-consequences ("package A", Apache-2.0) with the analytic branch of senamakel's
+# ankeny-grh, backported to Lean v4.35.0 / Mathlib 56a00585, and GRH with grh-lean.
+# Third-party code: build it only in a sandbox (../scripts/sbx-build.sh).
+name = "grh_lean_bach_bridge"
+defaultTargets = ["Vendor", "Erdos985", "Ankeny", "Miller", "DirichletSmoothing", "J2Cert", "GrhBachBridge"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+# Package A (Apache-2.0), the folder grh-lean-consequences/code of the ai-research repository.
+# The commit is filled in at release (../scripts/pin-package-a.sh COMMIT).
+# For a build against a local copy, see ../scripts/use-local-package-a.py.
+[[require]]
+name = "grh_lean_consequences"
+git = "https://github.com/sulmone/ai-research"
+rev = "35837ed7c266d5f920f3784aa5b6b000fc935441"
+subDir = "grh-lean-consequences/code"
+
+# grh-lean, compact edition (Apache-2.0)
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
+
+# Rudich-Rousseau, deterministic factoring in time N^{o(1)} (Apache-2.0)
+[[require]]
+name = "SubexponentialDeterministicFactoring"
+git = "https://github.com/IsaacRudich/SubexponentialDeterministicFactoring"
+rev = "c91cc3f4947caca8977e81a5d14244f73b5ae2b1"
+
+# Vendored from senamakel/conjectures-lean f34a548 (GPL-3.0): erdos-985 and ankeny-grh,
+# only the import closure of Ankeny.Numerics and Ankeny.Statement (85 files), backported
+# (see ../BACKPORT.md). Vendor/PNT is Apache-2.0 (PrimeNumberTheoremAnd).
+[[lean_lib]]
+name = "Vendor"
+globs = ["Vendor.+"]
+
+[[lean_lib]]
+name = "Erdos985"
+globs = ["Erdos985.+"]
+
+[[lean_lib]]
+name = "Ankeny"
+globs = ["Ankeny.+"]
+
+# Vendored from senamakel/conjectures-lean f34a548 (GPL-3.0): miller-grh, the five files of the
+# executable Miller test (no native_decide); namespace renamed to MillerGrh (see ../BACKPORT.md).
+[[lean_lib]]
+name = "Miller"
+globs = ["Miller.+"]
+
+# Vendored (Apache-2.0, by an independent reviewer): the DirichletSmoothing library, unchanged,
+# with its concrete instantiation (code/DirichletSmoothing/NOTICE.md).
+[[lean_lib]]
+name = "DirichletSmoothing"
+globs = ["DirichletSmoothing", "DirichletSmoothing.+"]
+
+# New (GPL-3.0): kernel-checked certificates for the moduli q < 2^17 (checker, soundness proof,
+# and generated data in J2Cert/Data, checked by `decide +kernel`; generator in ../certgen/).
+[[lean_lib]]
+name = "J2Cert"
+globs = ["J2Cert.+"]
+
+[[lean_lib]]
+name = "GrhBachBridge"
+globs = ["GrhBachBridge.+"]

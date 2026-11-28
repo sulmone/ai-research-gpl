@@ -1,0 +1,96 @@
+grh-lean-bach-bridge (folder grh-lean-bach-bridge of github.com/sulmone/ai-research-gpl)
+Copyright 2026 Diana Sulmone
+
+The work as a whole is distributed under the GNU General Public License, version 3 (LICENSE).
+- New files of this project (code/GrhBachBridge/Final.lean, Smoothed.lean, the generated
+  code/J2Cert/Data/, certgen/, scripts/, docs/, the Lake files and the text files):
+  GPL-3.0-or-later.
+- Files of this project that adapt senamakel's proofs closely, GPL-3.0-only (each names its
+  source in its header):
+  * code/GrhBachBridge/MillerTest.lean adapts `Miller.millerTest_iff_prime` and the `#guard`
+    list of conjectures/miller-grh/Miller/Test.lean;
+  * code/GrhBachBridge/Statement.lean adapts `Miller.millerTest` of the same file;
+  * code/GrhBachBridge/Bound.lean adapts `Ankeny.subgroup_eq_top_of_le_two` of
+    conjectures/ankeny-grh/Ankeny/Finite.lean;
+  * code/J2Cert/Final.lean adapts `Ankeny.yOf_le`, `Ankeny.subgroup_eq_top_of_le_two` and the
+    proof shape of `Ankeny.bach_of_checkRange` of conjectures/ankeny-grh/Ankeny/Finite.lean;
+  * code/J2Cert/Check.lean restates `Ankeny.Checker.yOf` (the bound `yOf 21 5 q`) of
+    conjectures/ankeny-grh/Ankeny/Checker.lean; the checker itself is new;
+  * code/J2Cert/Sound.lean restates `Ankeny.Checker.smallUnits` of the same file; the soundness
+    proof itself is new;
+  * code/GrhBachBridge/Sharp.lean follows the shape of `Ankeny.bach_of_GRH`
+    (conjectures/ankeny-grh/Ankeny/Main.lean), and code/GrhBachBridge/Statement.lean's
+    `millerBound215` restates miller-grh's `Miller.millerBoundGRH`
+    (conjectures/miller-grh/Miller/GRH.lean);
+  all at senamakel/conjectures-lean commit f34a5482921096c7f0a7c40e43aca1dc21987635, adapted
+  2026-11-27 by Claude Opus 5.5 (an AI model by Anthropic) for this project.
+- Vendored conjectures-lean files: GPL-3.0, as distributed upstream (the repository ships the
+  GPL-3.0 text and states no other version terms).
+- code/Vendor/ and code/DirichletSmoothing/: Apache License, Version 2.0 (see the LICENSE files
+  there). Apache-2.0 code may be combined into a GPL-3.0 work.
+
+Vendored code (copied into code/ and changed only as listed in BACKPORT.md; every changed file
+carries a dated notice on its first line):
+
+1. senamakel/conjectures-lean (github.com/senamakel/conjectures-lean), commit
+   f34a5482921096c7f0a7c40e43aca1dc21987635, GNU GPL version 3 (LICENSE of the repository and
+   of the folders conjectures/erdos-985, conjectures/ankeny-grh and conjectures/miller-grh; the
+   same text as LICENSE here).
+   - code/Erdos985/ and code/Ankeny/: the import closure of `Ankeny.Numerics` and
+     `Ankeny.Statement` from conjectures/erdos-985 and conjectures/ankeny-grh.
+   - code/Miller/: five files of conjectures/miller-grh (Statement, Basic, Liars, Reduction,
+     Test: the executable Miller test and its correctness from the subgroup bound).
+   Their mathematical content and proofs are the work of the author of that repository.
+   Changes: BACKPORT.md (13 files changed, 2 files added, no statement changed; the miller-grh
+   files only have their namespace renamed). We have not contacted the author.
+2. PrimeNumberTheoremAnd (github.com/AlexKontorovich/PrimeNumberTheoremAnd), Apache License,
+   Version 2.0, as vendored and modified by erdos-985 (source commit
+   a4fb6989b07e9c76b511807ae93e33e25b820e9b, ported by erdos-985 to Lean v4.36.0). The
+   directory code/Vendor/PNT/ is a copy of erdos-985's Vendor/PNT/, unchanged, with its
+   LICENSE (Apache-2.0) and NOTICE.md.
+3. Mathlib (github.com/leanprover-community/mathlib4), Apache License, Version 2.0.
+   code/Vendor/MathlibBackport/Nonvanishing.lean copies four lemmas from Mathlib commit
+   fc4f59e577feb1a4956671bc04ac18aaaf8cd842, which are not in the Mathlib commit this project
+   builds against: `IsPrimitive.inv` from Mathlib/NumberTheory/DirichletCharacter/Basic.lean
+   (Copyright (c) 2023 Ashvni Narayanan; authors Ashvni Narayanan, Moritz Firsching, Michael
+   Stoll) and `completedLFunction_ne_zero_of_one_le_re`, `rootNumber_mul_rootNumber_inv`,
+   `rootNumber_ne_zero` from Mathlib/NumberTheory/LSeries/Nonvanishing.lean (Copyright (c) 2024
+   Michael Stoll, David Loeffler, Terence Tao). Both headers and a dated change notice are kept
+   in the file; code/Vendor/MathlibBackport/LICENSE is Mathlib's Apache-2.0 LICENSE.
+
+3a. DirichletSmoothing, by the unnamed independent AI reviewer of package A, run under a person's
+   direction (the files name no author; it is that reviewer's own library, not a review of this
+   work, and no committee reviewed its internals: the kernel checks it), Apache License,
+   Version 2.0. Received in a review handoff on 2026-11-27 (Lean v4.35.0, Mathlib 56a00585).
+   code/DirichletSmoothing.lean and code/DirichletSmoothing/*.lean are the library's files,
+   unchanged; code/DirichletSmoothing/ConcreteBridge.lean is its optional/ConcreteBridge.lean,
+   unchanged but moved (module name DirichletSmoothing.ConcreteBridge). SHA-256 of the received
+   files: code/DirichletSmoothing/SOURCE-SHA256SUMS; license: code/DirichletSmoothing/LICENSE;
+   details: code/DirichletSmoothing/NOTICE.md. Nothing from its 4.33.1 adapter or from the
+   original (unlicensed) GRH archive is included.
+
+Certificate data and generator (new, GPL-3.0-or-later): code/J2Cert/Data/ is generated by
+certgen/gen.c and certgen/gen_lean.py. gen.c runs the same generation search as ankeny-grh's
+checker (conjectures/ankeny-grh/Ankeny/Checker.lean and AnkenyCheck.lean: the first 3, 8 or all
+small primes, breadth-first search in Z/q); it is a new implementation in C, not a copy. The data
+and the generator are untrusted: the Lean kernel checks every data theorem.
+
+Dependencies (fetched by Lake at the pinned commits, not included here):
+
+4. grh-lean (github.com/lsernau/grh-lean), commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+   edition grh-compact, Apache License, Version 2.0, Copyright 2026 Anthropic, PBC. Its README:
+   "The proof is based on Levent Alpöge's, with Claude (https://alpo.ge/remark.pdf). This
+   repository is a shorter version, produced in collaboration with my colleagues at Anthropic,
+   and Claude." Supplies `LFunction_ne_zero_of_half_lt_re` (GRH for Dirichlet L-functions).
+5. Isaac Rudich and Louis-Martin Rousseau, SubexponentialDeterministicFactoring
+   (github.com/IsaacRudich/SubexponentialDeterministicFactoring), commit
+   c91cc3f4947caca8977e81a5d14244f73b5ae2b1, Apache License, Version 2.0. Supplies
+   `Factoring.subexponentialRate`.
+6. grh-lean-consequences ("package A", folder grh-lean-consequences/code of
+   github.com/sulmone/ai-research), Apache License, Version 2.0, Copyright 2026 Diana Sulmone.
+   Supplies `PrimRoot.primRoot`, its correctness from a subgroup bound, the oracle-call cost
+   theorem, `Miller.BachSubgroupBound` and the Miller reduction. The proof of
+   `GrhBachBridge.rrTheorem1` repeats the six-line proof of package A's `GrhBridge.rrTheorem1`.
+7. Lean 4 (v4.35.0) and Mathlib (commit 56a005855ea17e0b0958f73ec801ae140b0a1679) with their
+   dependencies: Apache License, Version 2.0, except lean4-cli (`Cli`), which is under the MIT
+   License.

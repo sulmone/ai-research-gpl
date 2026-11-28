@@ -1,0 +1,42 @@
+# Trust chain of grh-lean-bach-bridge. Render: d2 trust-chain.d2 trust-chain.svg
+direction: down
+classes: {
+  up: {style: {fill: "#e8f5e9"; stroke: "#2e7d32"; font-size: 20}}
+  ours: {style: {fill: "#e3f2fd"; stroke: "#1565c0"; font-size: 20}}
+  final: {style: {fill: "#fff8e1"; stroke: "#ef6c00"; stroke-width: 3; font-size: 22; bold: true}}
+  unused: {style: {fill: "#f5f5f5"; stroke: "#9e9e9e"; stroke-dash: 4; font-color: "#757575"; font-size: 18}}
+}
+grh: "grh-lean 72fead1\nGRH proved\nApache-2.0" {class: up}
+ank: "ankeny-grh, analytic branch\nq ≥ 2^17, constant 21/5\nGPL-3.0, backported to Lean 4.35" {class: up}
+skip: "ankeny-grh, q < 2^17\n8 native_decide\nNOT used" {class: unused}
+gen: "certgen/gen.c\nuntrusted generator\n(not trusted)" {class: unused}
+cert: "this bridge: q < 2^17\ncertificates checked by\nthe kernel (J2Cert)" {class: ours}
+bound: "Ankeny-type bound\nconstant 21/5 (unit form)" {class: ours}
+pa: "package A's form\nMiller.BachSubgroupBound (21/5)" {class: ours}
+A: "package A reductions\nApache-2.0" {class: up}
+rr: "Rudich–Rousseau c91cc3f\nfactoring machine\nApache-2.0" {class: up}
+pr: "primRoot_final_subgroup_sharp\nprimRoot215_orderOf\nno hypothesis" {class: final}
+mil: "miller_witness_sharp\nno hypothesis" {class: final}
+mgt: "miller-grh test, GPL-3.0\nsppBool, prime_iff_of_bach\n(vendored, no native_decide)" {class: up}
+mt: "millerTest215_iff_prime\nexecutable test, no hypothesis" {class: final}
+old: "constant-1100 theorems\nq < 2^17 by the trivial bound\n(kept: no certificates)" {class: ours}
+ds: "DirichletSmoothing\nindependent reviewer, Apache-2.0\nsmoothed bound, C = 32 + 100/log 2" {class: up}
+sm: "smoothed-route theorems\n(package A's second route)\nno hypothesis" {class: final}
+grh -> ank: "GRH"
+gen -> cert: "data" {style: {stroke-dash: 4; stroke: "#9e9e9e"}}
+ank -> bound
+cert -> bound
+skip -> cert: "replaced by" {style: {stroke-dash: 4; stroke: "#9e9e9e"}}
+bound -> pa: "ours_of_ankeny"
+pa -> A
+grh -> A: "GRH"
+A -> pr
+rr -> pr
+A -> mil
+bound -> mt: "constant 21/5"
+mgt -> mt
+ank -> old
+ank -> ds: "integer estimates"
+grh -> ds: "GRH"
+ds -> sm: "SmoothedPsiBound"
+A -> sm

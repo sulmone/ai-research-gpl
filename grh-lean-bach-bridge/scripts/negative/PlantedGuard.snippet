@@ -1,0 +1,4 @@
+
+-- Negative test (appended to a copy of scripts/Axioms.lean): a false sanity check.
+-- 561 = 3 · 11 · 17 is a Carmichael number; the test must reject it, so this `#guard` fails.
+#guard GrhBachBridge.millerTest1100 561 = true

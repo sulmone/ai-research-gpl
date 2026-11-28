@@ -1,0 +1,5 @@
+
+-- Negative test (appended to a copy of scripts/Axioms.lean): a planted `sorry`.
+theorem GrhBachBridge.planted_sorry :
+    GrhBachBridge.cBridge = 1100 ∧ ∀ n : ℕ, n = n + 1 := ⟨rfl, sorry⟩
+#print axioms GrhBachBridge.planted_sorry

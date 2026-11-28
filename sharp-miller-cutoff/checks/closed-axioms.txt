@@ -1,0 +1,14 @@
+OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) {s : ℂ}
+  (hs : 7 / 8 < s.re) (hpole : ¬(χ = 1 ∧ s = 1)) : DirichletCharacter.LFunction χ s ≠ 0
+'OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Miller.Closed.sevenEighths_statement_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.Closed.sevenEighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.Closed.primeWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.Closed.primeWitness_of_ne_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.Closed.optimalCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.Closed.leastNonresidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.Closed.leastPrimeEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.Closed.sharpCutoff_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.Closed.sharpTest_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,28 @@
+Attributions from the explicit-formula and Miller backport
+
+1. senamakel/conjectures-lean (github.com/senamakel/conjectures-lean), commit
+   f34a5482921096c7f0a7c40e43aca1dc21987635, GNU GPL version 3 (LICENSE of the repository and
+   of the folders conjectures/erdos-985, conjectures/ankeny-grh and conjectures/miller-grh; the
+   same text as LICENSE here).
+   - Erdos985/ and Ankeny/: the import closure of `Ankeny.Numerics` and
+     `Ankeny.Statement` from conjectures/erdos-985 and conjectures/ankeny-grh.
+   - Miller/: five files of conjectures/miller-grh (Statement, Basic, Liars, Reduction,
+     Test: the executable Miller test and its correctness from the subgroup bound).
+   Their mathematical content and proofs are the work of the author of that repository.
+   Changes: BACKPORT.md (13 files changed, 2 files added, no statement changed; the miller-grh
+   files only have their namespace renamed).
+2. PrimeNumberTheoremAnd (github.com/AlexKontorovich/PrimeNumberTheoremAnd), Apache License,
+   Version 2.0, as vendored and modified by erdos-985 (source commit
+   a4fb6989b07e9c76b511807ae93e33e25b820e9b, ported by erdos-985 to Lean v4.36.0). The
+   directory Vendor/PNT/ is a copy of erdos-985's Vendor/PNT/, unchanged, with its
+   LICENSE (Apache-2.0) and NOTICE.md.
+3. Mathlib (github.com/leanprover-community/mathlib4), Apache License, Version 2.0.
+   Vendor/MathlibBackport/Nonvanishing.lean copies four lemmas from Mathlib commit
+   fc4f59e577feb1a4956671bc04ac18aaaf8cd842, which are not in the Mathlib commit this project
+   builds against: `IsPrimitive.inv` from Mathlib/NumberTheory/DirichletCharacter/Basic.lean
+   (Copyright (c) 2023 Ashvni Narayanan; authors Ashvni Narayanan, Moritz Firsching, Michael
+   Stoll) and `completedLFunction_ne_zero_of_one_le_re`, `rootNumber_mul_rootNumber_inv`,
+   `rootNumber_ne_zero` from Mathlib/NumberTheory/LSeries/Nonvanishing.lean (Copyright (c) 2024
+   Michael Stoll, David Loeffler, Terence Tao). Both headers and a dated change notice are kept
+   in the file; Vendor/MathlibBackport/LICENSE is Mathlib's Apache-2.0 LICENSE.
+

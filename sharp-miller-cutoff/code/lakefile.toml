@@ -1,0 +1,46 @@
+name = "sharp_miller_cutoff"
+defaultTargets = ["MillerSharp"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Vendor"
+globs = ["Vendor.+"]
+
+[[lean_lib]]
+name = "Erdos985"
+globs = ["Erdos985.+"]
+
+[[lean_lib]]
+name = "Ankeny"
+globs = ["Ankeny.+"]
+
+[[lean_lib]]
+name = "Miller"
+globs = ["Miller.+"]
+
+[[lean_lib]]
+name = "DirichletSmoothing"
+globs = ["DirichletSmoothing.+"]
+
+[[lean_lib]]
+name = "QuasiRH"
+globs = ["QuasiRH.+"]
+
+[[lean_lib]]
+name = "Sharp"
+globs = ["Sharp.+"]
+
+[[lean_lib]]
+name = "GrhConsequences"
+globs = ["GrhConsequences.+"]
+
+[[lean_lib]]
+name = "MillerSharp"
+roots = ["MillerSharp.Applications"]

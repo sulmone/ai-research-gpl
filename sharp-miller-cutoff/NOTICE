@@ -1,0 +1,48 @@
+sharp-miller-cutoff
+Copyright 2026 Diana Sulmone and the respective upstream authors.
+
+The combined project is distributed under GPL-3.0-only (LICENSE).
+code/Sharp/ and code/QuasiRH/ carry GPL-3.0-only headers. They include
+adaptations of the explicit formula, zero-sum estimates and Miller reduction.
+The new project documentation, Lake project configuration and fresh-build
+driver scripts/reproduce-conditional.sh are licensed under GPL-3.0-only.
+
+The source files in code/Erdos985/, code/Ankeny/ and code/Miller/ come from
+senamakel/conjectures-lean at f34a5482921096c7f0a7c40e43aca1dc21987635
+(GPL version 3). The repository and these three subprojects ship the same
+version 3 license as LICENSE here. Their source notices give no separate
+later-version grant for these modules. BACKPORT.md describes the adaptations. NOTICE.upstream preserves
+the attributions from the larger backport. scripts/modules.txt lists the
+subset included here and its import order. The older Lean pin uses two
+additional import-path variants in code/lean-4.34.1/.
+
+code/Vendor/PNT/ retains the Apache-2.0 license and contributors' notices
+of PrimeNumberTheoremAnd at a4fb6989b07e9c76b511807ae93e33e25b820e9b,
+as adapted by erdos-985. These vendored modules support the local proof.
+OpenAI's external import closure separately uses PrimeNumberTheoremAnd at
+c39a751132c88b6e8080b74c74023fd95b3d8be0 with OpenAI's 4.34.1 patch.
+code/Vendor/MathlibBackport/ retains the four
+Apache-2.0 Mathlib lemmas, copyright notices and LICENSE identified in
+NOTICE.upstream.
+
+code/DirichletSmoothing/Conductor.lean came from Diana Sulmone's separate
+reviewer-agent system (GPT-6.2 Astra). It retains Apache-2.0. Its LICENSE,
+source digest and notice accompany the source.
+
+code/GrhConsequences/ and code/MillerSharp/ retain Apache-2.0 from the
+grh-lean-consequences project and its sharp interface, copyright 2026 Diana
+Sulmone. The four GrhConsequences modules supply the character definitions,
+Miller predicate, group reduction and strip statement. The Apache license
+is in code/GrhConsequences/LICENSE. The check helpers and the 4.34.1
+reproduction script carried over or adapted from that distribution retain
+Apache-2.0. Modified scripts carry dated notices. GrhConsequences/CharSum.lean reproduces
+DirichletLNonvanishingRightOfHalf from grh-lean, grh-compact edition,
+72fead102f663d5c7a407964a13dc0cf9d977207, copyright 2026 Anthropic, PBC,
+Apache-2.0. Its Statements.lean is taken from Levent Alpöge's Lean proof.
+
+External dependencies include Lean 4, Mathlib and the packages in
+code/lake-manifest.json. These use Apache-2.0 except lean4-cli (MIT).
+The 4.34.1 composition obtains openai/math at
+3344da59991ed94f9ba711217b29c1d760badfa6 (lean/LICENSE, Apache-2.0)
+and the two dependencies patched in that checkout. OpenAI proof sources
+and compiled objects are external to this distribution.
