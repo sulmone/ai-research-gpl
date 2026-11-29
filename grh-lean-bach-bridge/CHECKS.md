@@ -1,9 +1,10 @@
 # Checks
 
-Date: 2026-11-27. The results below come from one clean run of the scripts in `scripts/` (and
-`certgen/regen.sh`), on one host, on the sources of this folder. Section 12a records a rehearsal
-of the release gate, with grh-lean compiled from source. Section 12 records a separate build of
-the upstream projects. Nothing was published or pushed.
+Date: 2026-11-27, updated 2026-11-28 (release 1.0.1). Sections 1–11 describe one run of the
+scripts in `scripts/` (and `certgen/regen.sh`) on the sources of this folder, before package A
+was pinned; section 6 also cites later gate results. Section 12a records one complete rehearsal
+of the release gate (local package A pin) and one gate run on the published commit (released
+pin), completed across two hosts. Section 12 records a separate build of the upstream projects.
 
 ## 1. Environment and inputs
 
@@ -257,13 +258,14 @@ the five upstream theorems combined here (grh-lean, Rudich–Rousseau, three of 
   `code/` (6 bridge, 165 certificate modules of `J2Cert`, 85 vendored from ankeny-grh/erdos-985,
   5 vendored from miller-grh, 8 vendored DirichletSmoothing, 1 Mathlib backport), one process per
   module, each exit status recorded: **270 of 270 accepted**.
-- `scripts/sbx-build.sh kernel-deps`: the same for every module compiled in this build outside
-  `code/` (). Both dependencies must be
-  present: **PENDING of PENDING accepted** (in the gate rehearsal (section 12a)).
+- `scripts/sbx-build.sh kernel-deps`: the same for the selected package-A and Rudich–Rousseau
+  modules (package A `grh_lean_consequences`: 9 modules; Rudich–Rousseau
+  `SubexponentialDeterministicFactoring`: 145 modules; grh-lean and Mathlib are not included).
+  Both dependencies must be present: **154 of 154 accepted** (in both gate runs of section 12a; this one-host run predates them).
 - `scripts/sbx-build.sh kernel2`: a second kernel, lean4lean (bundled with Lean v4.35.0), on the
   certificate data: each of the 160 data modules (`Q0000`–`Q0127`, `Tab000`–`Tab031`) is exported
   with `leanexport` (the closure of its range or table theorem, `Table.lean` and `Check.lean`
-  included) and re-checked with `lean4lean --import`: **PENDING of PENDING accepted** (in the gate rehearsal (section 12a)). As a
+  included) and re-checked with `lean4lean --import`: **160 of 160 accepted** (in both gate runs of section 12a). As a
   control, a copy of the export of `Q0127` with one exponent field of one data literal changed
   was rejected by lean4lean (`J2.q04095_ok` no longer type-checks).
 - grh-lean's modules: not replayed here (section 1). Mathlib: not replayed. The J2Cert modules
@@ -450,7 +452,7 @@ The script reads the upstream files from the git objects of f34a548 and checks t
 and the SHA-256 of the diff against values recorded in it. The diff is in BACKPORT.md. The
 certificate files (`J2Cert/`) are new, not vendored, and not in this diff.
 
-## 11. Release gate on the current tree (real output, expected to fail)
+## 11. Release gate on the unpinned tree (historical: 2026-11-27, before package A was pinned; real output, expected to fail)
 
 ```
 == release gate on the release tree (must stop at the placeholder)
@@ -493,6 +495,63 @@ README time for its compiled `native_decide` chunk):
 
 Total over the data modules, with `All.lean` (8 s): about 16 minutes of
 Lean time. The upstream times are its README's, measured on other hardware.
+
+## 12a. Release-gate runs
+
+Two runs of the release gate (`scripts/release-gate.sh` and the scripts it calls) are recorded here: one complete rehearsal, and one gate run on the published commit, completed across two hosts. They differ in the package-A pin, and the second ran after release 1.0 was published. Extracts of both logs, with local paths removed, are in `docs/gate-runs/`.
+
+### 12a.1 Rehearsal 8 (local pin)
+
+On a copy of this folder with package A pinned to a local git commit `f6fa1649cbf184373677b79cde6896bd283a5eb0` (not the released pin). Step 2 fetched over the network; the later steps ran in the gate's sandbox. grh-lean was compiled from source inside the gate. Peak memory 52.6 GB (49.0 GiB). The full log has 10,488 lines and SHA-256 `48fb2fd6aaf6da46157b910e4de3e805feddaeba624ad70712c14779ff385c61`; `docs/gate-runs/rehearsal-8-extract.txt` gives its step headers and result lines with their line numbers.
+
+| Step | Scope | Result |
+|---|---|---|
+| leanchecker | the 270 modules of `code/` | 270 of 270 accepted |
+| kernel-deps (leanchecker) | 9 package-A (`grh_lean_consequences`) and 145 Rudich–Rousseau (`SubexponentialDeterministicFactoring`) modules; grh-lean and Mathlib are not included | 154 of 154 accepted |
+| kernel2 (lean4lean) | the 160 certificate data modules `Q0000`–`Q0127`, `Tab000`–`Tab031` | 160 of 160 accepted |
+| axioms | the 120 declarations listed in `scripts/Axioms.lean` | 120 records; 113 exactly `[propext, Classical.choice, Quot.sound]`, 7 a subset; 0 failures |
+| negative tests | planted tokens, planted sorry/axiom, failed `#guard`, missing dependency, changed package A file, 7 changed certificates, changed lean4lean export, omitted and unlisted theorems | all rejected as required; positive controls pass |
+| verdict | | `RELEASE GATE PASSED` |
+
+### 12a.2 Gate on the published commit (released pin)
+
+Release 1.0 was published before the gate had passed on the released pin. The gate was then run on the published commits: ai-research-gpl `948136168881407b5c5eccf05fd2137a201d3a9e`, package A at the released pin `5952c3d80064121e406c646371db166c7e59247b`. It used two hosts:
+
+- **First host:** step 1 (pins), step 2 (fetch), one workaround, steps 3 and 3b, and the 10,274-job source build of step 4. The workaround applied to that disposable checkout only. Eight Mathlib sidecars held 14 or 15 hex digits. Each was rewritten to its zero-padded 16-digit form, but only after checking that the padded value equals both the module's `.trace` entry and `Lake.computeFileHash` of the artifact. Each change is listed, with its old and new value, in `docs/gate-runs/postpush-1.0-extract.txt`. This host's step 4 stopped before leanchecker produced a result: an earlier attempt on this host ran out of memory at the recorded `64G` limit, and the next attempt was stopped externally during the post-build axiom listing.
+- **Second machine:** it received that built tree. It repeated steps 1, 3 and 3b. It reran step 4 in full: `lake build` replayed all 10,274 jobs and compiled none, then the axiom checks and leanchecker ran. It then ran steps 4b–8. Before and after the run, all 317 source files outside `code/.lake` were compared with commit `9481361` by git blob id, and all were equal.
+
+| Step | Scope | Result |
+|---|---|---|
+| 1. pins | every dependency is git, pinned by a full commit hash | 12 of 12 OK |
+| 3. package A | the released package A against `docs/package-a.SHA256SUMS` | 36 of 36 files match |
+| 3b. smoothing | vendored DirichletSmoothing files | 9 of 9 match |
+| 4. build | `lake build` of `code/` and its dependencies (grh-lean from source, on the first host) | `Build completed successfully (10274 jobs)` |
+| 4. axioms | the 120 declarations listed in `scripts/Axioms.lean` | 120 records; 113 exactly `[propext, Classical.choice, Quot.sound]`, 7 a subset; 0 failures; environment audit: 17,082 declarations, no `axiom`, 120 of 120 identical; `axioms.txt` byte-identical to the first host's |
+| 4. leanchecker | the 270 modules of `code/` | 270 of 270 accepted |
+| 4b. kernel-deps | 9 package-A and 145 Rudich–Rousseau modules (grh-lean and Mathlib not included) | 154 of 154 accepted |
+| 4c. kernel2 | lean4lean on the 160 certificate data modules | 160 of 160 accepted |
+| 4d. modules | import closures | 10,992 (Statement), 12,194 (Full); no unexpected module |
+| 5. negative tests | as in 12a.1 (24 planted tokens, sorry/axiom/`#guard`, missing dependency, changed package A file, 7 changed certificates with 2 controls, changed lean4lean export, omitted and unlisted theorems) | all rejected as required; controls pass |
+| 6a. token scan | 272 files | 0 code hits |
+| 6b. backport diff | 94 files against conjectures-lean f34a548 | diff SHA-256 `4d06a7be…` matches |
+| 7. regen | certificate data regenerated from `certgen/` | 162 files, byte-identical |
+| 8. pins | | 12 of 12 OK |
+
+Verdict: every step passed across the two hosts. On the second machine, step 4 recorded a largest-process RSS of 80.7 GiB and a scope memory peak of 78.9 GiB; the first host's build peak was not recorded.
+
+Sandbox on the second machine. Its kernel policy (AppArmor) does not let `bwrap` set up a network namespace. The gate scripts ran unmodified. An outer wrapper created a new user and network namespace for each step (`unshare --user --net`, loopback only). A small `bwrap` stand-in turned the gate's own `--bind` rules into Landlock write rules. A small `elan` stand-in pointed at the pinned toolchain, whose binaries are byte-identical to the first host's. Two differences from `bwrap` remain: `/tmp` is the host's, and `/home` is readable (write-denied) rather than hidden. Every step logged that the network was closed: TCP connect denied, UDP and DNS unreachable.
+
+### 12a.3 Commit IDs after the history rewrite (28 November 2026)
+
+The commit messages of releases 1.0 and 1.0.1 were amended to remove a co-author line, and the repositories were force-pushed. File contents did not change, except for the package A pin, which had to follow the new package A commit. The IDs in 12a.1, 12a.2 and `docs/gate-runs/` are the IDs before the rewrite:
+
+| Before | After | What differs |
+|---|---|---|
+| ai-research `5952c3d80064121e406c646371db166c7e59247b` | `35837ed7c266d5f920f3784aa5b6b000fc935441` | Commit message only; the same git tree `fd825fc5507fedf028bd101db44ae52a9d56448c` |
+| ai-research-gpl `948136168881407b5c5eccf05fd2137a201d3a9e` (release 1.0) | `c2d036f89d82187417b82cbc6fa49a65a9b49d7d` | Commit message, and the package A `rev` in `code/lakefile.toml` and `code/lake-manifest.json` |
+| ai-research-gpl `8fb57a8` (release 1.0.1) | this release's commit | Commit message, the same pin change, and this section |
+
+The gate of 12a.2 ran on the pre-rewrite commits. Its package A content is byte-identical to the new pin's (same tree).
 
 ## 12. Upstream unconditional theorems (4.36 build, 2026-11-27)
 

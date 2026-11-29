@@ -1,0 +1,127 @@
+# Release gate rehearsal 8: extract
+# Extracted lines (step headers and results) of the full log. Paths are replaced by <path>.
+# Full log: 10488 lines, SHA-256 48fb2fd6aaf6da46157b910e4de3e805feddaeba624ad70712c14779ff385c61 (kept by the author; not published because it contains local paths).
+# Each line is prefixed by its line number in the full log.
+
+1:package A pinned at f6fa1649cbf184373677b79cde6896bd283a5eb0
+3:== 1. pins: no placeholder, every rev a full commit hash
+5:== 2. fetch (network), verify pins
+31:pins OK
+45:pins OK
+46:== 3. package A at the pin has the checked sources
+47:package A matches docs/package-a.SHA256SUMS (36 files)
+48:== 3b. vendored DirichletSmoothing files match the received files
+49:DirichletSmoothing: 9 vendored files match SOURCE-SHA256SUMS
+50:== 4. sandboxed build, axioms, kernel replay (grh-lean compiled from source here)
+63:pins OK
+10149:Build completed successfully (10274 jobs).
+10271:declarations listed: 120; records found: 120; exactly [propext, Classical.choice, Quot.sound]: 113; failures: 0
+10272:  note J2.powModAux_cast: ['Quot.sound', 'propext']
+10273:  note J2.powMod_cast: ['Quot.sound', 'propext']
+10274:  note J2.wordVal_cast: ['Quot.sound', 'propext']
+10275:  note J2.unitsMap_coe: ['Quot.sound', 'propext']
+10276:  note J2.ker_le_ker: ['Quot.sound', 'propext']
+10277:  note J2.stepsOK_dvd: ['propext']
+10278:  note J2.isP_lt: ['propext']
+10282:declarations listed: 120; records found: 120; exactly [propext, Classical.choice, Quot.sound]: 113; failures: 0
+10283:  note J2.powModAux_cast: ['Quot.sound', 'propext']
+10284:  note J2.powMod_cast: ['Quot.sound', 'propext']
+10285:  note J2.wordVal_cast: ['Quot.sound', 'propext']
+10286:  note J2.unitsMap_coe: ['Quot.sound', 'propext']
+10287:  note J2.ker_le_ker: ['Quot.sound', 'propext']
+10288:  note J2.stepsOK_dvd: ['propext']
+10289:  note J2.isP_lt: ['propext']
+10290:theorems declared in GrhBachBridge/: 71, all listed: True
+10291:theorems declared in J2Cert/: 25, all listed: True
+10292:declarations listed: 120; records found: 120; exactly [propext, Classical.choice, Quot.sound]: 113; failures: 0
+10293:  note J2.powModAux_cast: ['Quot.sound', 'propext']
+10294:  note J2.powMod_cast: ['Quot.sound', 'propext']
+10295:  note J2.wordVal_cast: ['Quot.sound', 'propext']
+10296:  note J2.unitsMap_coe: ['Quot.sound', 'propext']
+10297:  note J2.ker_le_ker: ['Quot.sound', 'propext']
+10298:  note J2.stepsOK_dvd: ['propext']
+10299:  note J2.isP_lt: ['propext']
+10300:leanchecker: 270 of 270 modules accepted
+10302:kernel-deps: grh_lean_consequences: 9 modules
+10303:kernel-deps: SubexponentialDeterministicFactoring: 145 modules
+10316:pins OK
+10318:leanchecker (dependencies): 154 of 154 modules accepted
+10332:pins OK
+10336:lean4lean (second kernel) on the certificate data: 160 of 160 modules accepted
+10350:pins OK
+10352:== import closure (Statement)
+10365:== import closure (Full)
+10379:== 5. negative tests (package A mutation test on the checkout verified in step 3)
+10380:== 1. token scan
+10381:clean copy: files scanned: 270; code hits: 0; hits in comments only: 10 (exit 0, as required)
+10382:planted sorry: scan exit 1, hit reported (as required)
+10383:planted admit: scan exit 1, hit reported (as required)
+10384:planted native_decide: scan exit 1, hit reported (as required)
+10385:planted axiom: scan exit 1, hit reported (as required)
+10386:planted private_axiom: scan exit 1, hit reported (as required)
+10387:planted implemented_by: scan exit 1, hit reported (as required)
+10388:planted extern: scan exit 1, hit reported (as required)
+10389:planted skipKernelTC: scan exit 1, hit reported (as required)
+10390:planted ofReduceBool: scan exit 1, hit reported (as required)
+10391:planted decide_kernel: scan exit 1, hit reported (as required)
+10392:planted decide_native: scan exit 1, hit reported (as required)
+10393:planted macro: scan exit 1, hit reported (as required)
+10394:planted elab_rules: scan exit 1, hit reported (as required)
+10395:planted initialize: scan exit 1, hit reported (as required)
+10396:planted command_elab: scan exit 1, hit reported (as required)
+10397:planted string_marker: scan exit 1, hit reported (as required)
+10398:planted split_token: scan exit 1, hit reported (as required)
+10399:planted guillemets: scan exit 1, hit reported (as required)
+10400:planted attribute_cmd: scan exit 1, hit reported (as required)
+10401:planted decide_kernel in J2Cert/Sound.lean: scan exit 1, hit reported (as required)
+10402:planted native_decide in J2Cert/Data/Q0000.lean: scan exit 1, hit reported (as required)
+10403:planted data_grammar in J2Cert/Data/Q0000.lean: scan exit 1, hit reported (as required)
+10404:planted decide_kernel in J2Cert/Data/Extra.lean: scan exit 1, hit reported (as required)
+10405:planted decide_kernel in Ankeny/J2Cert/Data/Q0000.lean: scan exit 1, hit reported (as required)
+10406:== 2. axiom check on real Lean output (sandbox)
+10407:PlantedSorry: sbx-build.sh exit 1; only the planted declaration fails; 113 genuine records standard (as required)
+10408:PlantedAxiom: sbx-build.sh exit 1; only the planted declaration fails; 113 genuine records standard (as required)
+10409:== 2b. the #guard sanity checks are evaluated
+10410:PlantedGuard (millerTest1100 561 = true): Lean reports the failed #guard, sbx-build.sh exit 1 (as required)
+10411:== 2c. kernel-deps fails when an expected dependency is missing
+10412:missing dependency: sbx-build.sh kernel-deps exit 1, names it (as required)
+10413:== 2d. check-package-a.sh rejects a changed package A file
+10414:changed package A file: check-package-a.sh exit 1 (as required)
+10415:== 2e. the certificate checker rejects changed data (kernel, sandbox)
+10417:NegExponent: the kernel evaluates it to false (`decide` reports it), sbx-build.sh exit 1 (as required)
+10418:NegGenBound: the kernel evaluates it to false (`decide` reports it), sbx-build.sh exit 1 (as required)
+10419:NegGenCoprime: the kernel evaluates it to false (`decide` reports it), sbx-build.sh exit 1 (as required)
+10420:NegChainPrime: the kernel evaluates it to false (`decide` reports it), sbx-build.sh exit 1 (as required)
+10421:NegChainEnd: the kernel evaluates it to false (`decide` reports it), sbx-build.sh exit 1 (as required)
+10422:NegBeyond: the kernel evaluates it to false (`decide` reports it), sbx-build.sh exit 1 (as required)
+10423:NegFactor: the kernel evaluates it to false (`decide` reports it), sbx-build.sh exit 1 (as required)
+10424:PosControl: the unchanged data passes the kernel check (as required)
+10425:PosTable: the unchanged data passes the kernel check (as required)
+10426:== 2g. the second kernel (lean4lean) rejects a changed certificate export (sandbox)
+10430:changed export: lean4lean rejects it at J2.q04095_ok (as required)
+10431:== 2f. the environment audit rejects an axiom script that omits a theorem
+10432:omitted J2.qOK_sound: the environment audit names it, sbx-build.sh exit 1 (as required)
+10433:== 3. coverage of exported theorems
+10434:unlisted theorem in GrhBachBridge/Final.lean: check_axioms.py exit 1, names GrhBachBridge.unlisted_theorem (as required)
+10435:unlisted theorem in J2Cert/Sound.lean: check_axioms.py exit 1, names J2.unlisted_theorem (as required)
+10436:== 4. positive control
+10437:theorems declared in GrhBachBridge/: 71, all listed: True
+10438:theorems declared in J2Cert/: 25, all listed: True
+10439:declarations listed: 120; records found: 120; exactly [propext, Classical.choice, Quot.sound]: 113; failures: 0
+10440:  note J2.powModAux_cast: ['Quot.sound', 'propext']
+10441:  note J2.powMod_cast: ['Quot.sound', 'propext']
+10442:  note J2.wordVal_cast: ['Quot.sound', 'propext']
+10443:  note J2.unitsMap_coe: ['Quot.sound', 'propext']
+10444:  note J2.ker_le_ker: ['Quot.sound', 'propext']
+10445:  note J2.stepsOK_dvd: ['propext']
+10446:  note J2.isP_lt: ['propext']
+10447:NEGATIVE TESTS PASSED
+10448:== 6. token scan and backport diff
+10449:files scanned: 272; code hits: 0; hits in comments only: 16
+10467:== 7. certificate data regenerated by certgen/ and byte-identical to code/J2Cert/Data/ (needs cc)
+10468:regenerated data: 162 files, byte-identical to code/J2Cert/Data/
+10471:== 8. pins again, after every sandboxed step
+10484:pins OK
+10485:RELEASE GATE PASSED
+10486:PEAK memory.peak 52586569728
+10488:REHEARSAL: RELEASE GATE PASSED

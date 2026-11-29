@@ -92,16 +92,16 @@ constant 2 in unit form, with fifteen `native_decide` axioms. See "Prior work, a
     data from `certgen/`. grh-lean, compiled from source there, is not replayed or scanned by
     the gate (see "Trust chain").
 
-  The author's push script (not part of this repository) pins package A to the commit it has
-  just pushed and runs this gate before it commits or pushes this repository; a failed gate
-  stops it. The final from-source rehearsal of this gate (rehearsal 8, 28 November 2026, offline,
-  frozen scripts, one kernel checker at a time) printed `RELEASE GATE PASSED` at 05:32, with a
-  peak memory of 52.6 GB. A second machine, with no network, then compiled package A,
-  Rudich–Rousseau and all 270 bridge modules from the same source tree (Mathlib and grh-lean from
-  prebuilt caches); stock `leanchecker` accepted all 270 bridge modules, and `#print axioms` gave
-  the same 120 records, byte for byte.
-- **What CHECKS.md records.** The final from-source run of the gate, offline, on a copy pinned to
-  a local git commit of package A (section 12a lists the earlier runs).
+  Rehearsal 8, with package A at a local pin, printed `RELEASE GATE PASSED`, with a peak
+  memory of 52.6 GB (49.0 GiB). Release 1.0 was published
+  before the gate had passed on the released pin. The gate then passed on the published commit,
+  across two hosts, after a checked repair of eight short Mathlib cache sidecars found in that
+  post-push checkout (CHECKS.md, section 12a.2). In a separate, earlier replay, stock
+  `leanchecker` accepted all 270 bridge modules on a second machine, and all 120 axiom records
+  matched (see `independent-replays` in sulmone/ai-research).
+- **What CHECKS.md records.** Sections 1–11 describe the pre-pin run; section 6 also cites
+  later gate results. Section 12a: one complete rehearsal (local pin) and one gate run on the published
+  commit (released pin), completed across two hosts, with step results.
 
 ## What is proved
 

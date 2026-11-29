@@ -1,0 +1,87 @@
+# Post-push release gate on the published commit: extract
+# ai-research-gpl 948136168881407b5c5eccf05fd2137a201d3a9e, package A 5952c3d80064121e406c646371db166c7e59247b, 28 November 2026.
+# Paths are replaced by <path>. First host: steps 1-2, the sidecar repair, and the 10,274-job build (its step 4 stopped before leanchecker produced a result).
+# Second machine: copied that build; repeated the pin, package A and source checks; reran step 4 in full (0 jobs compiled) and steps 4b-8.
+
+## Sidecar repair (first host, after fetch, before build; the run whose build was used)
+-- before (every Mathlib-family sidecar that is not 16 hex digits)
+mathlib	.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Ideal/Basis.c.hash	15	862738888366786	trace-match	CANDIDATE
+mathlib	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/UpperHalfPlane/Manifold.ir.hash	15	516172364145211	trace-match	CANDIDATE
+mathlib	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/Equiv/Pi.olean.private.hash	14	52969465956927	trace-match	CANDIDATE
+mathlib	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/SmallObject/TransfiniteCompositionLifting.ir.hash	15	193462397056109	trace-match	CANDIDATE
+mathlib	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Monoidal/Rigid/Braided.olean.server.hash	15	182803112570500	trace-match	CANDIDATE
+mathlib	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Constructions/Equalizers.ir.sig.hash	15	764610314295490	trace-match	CANDIDATE
+mathlib	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/List/Find.olean.private.hash	15	195716609731108	trace-match	CANDIDATE
+mathlib	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Set/Opposite.olean.private.hash	15	202189694898125	trace-match	CANDIDATE
+-- repair of 8 candidates (pinned toolchain's Lake.computeFileHash)
+CHANGED	.lake/packages/mathlib/.lake/build/ir/Mathlib/RingTheory/Ideal/Basis.c.hash	862738888366786	0862738888366786
+CHANGED	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Complex/UpperHalfPlane/Manifold.ir.hash	516172364145211	0516172364145211
+CHANGED	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/Equiv/Pi.olean.private.hash	52969465956927	0052969465956927
+CHANGED	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/SmallObject/TransfiniteCompositionLifting.ir.hash	193462397056109	0193462397056109
+CHANGED	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Monoidal/Rigid/Braided.olean.server.hash	182803112570500	0182803112570500
+CHANGED	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Constructions/Equalizers.ir.sig.hash	764610314295490	0764610314295490
+CHANGED	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/List/Find.olean.private.hash	195716609731108	0195716609731108
+CHANGED	.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Set/Opposite.olean.private.hash	202189694898125	0202189694898125
+-- after
+every Mathlib-family sidecar is now 16 hex digits
+
+## Sources on the second machine (git blob ids of all files outside code/.lake vs commit 9481361)
+before: 317 files, all equal
+after:  317 files, all equal
+
+## Gate steps (second machine)
+== 00-probe start 2026-11-28 22:26:54: bwrap --unshare-all --ro-bind <path> <path> --bind <path> <path> --tmpfs /tmp --tmpfs /home --setenv HOME /tmp --chdir <path> bash -c touch '<path> 2>&1 | tail -1; touch '<path> 2>&1 | tail -1; touch '<path> 2>&1 | tail -1;
+   | box: step 00-probe exit 0; wall 0.06 s; largest process RSS 30 MiB; scope memory.peak 18 MiB
+   | touch: cannot touch '<path>: Permission denied
+   | PermissionError: [Errno 13] Permission denied
+== 00-probe end 2026-11-28 22:26:54 rc=0
+== 00-pins start 2026-11-28 22:26:54: bash -c ! grep -q PACKAGE_A_COMMIT '<path> '<path> && python3 -I -c '
+bad=[p["name"] for p in json.load(open(sys.argv[1]))["packages"] if p["type"]!="git" or not re.fullmatch(r"[0-9a-f]{40}",p["rev"])]
+   | box: step 00-pins exit 0; wall 0.33 s; largest process RSS 11 MiB; scope memory.peak 12 MiB
+   | pins OK
+== 00-pins end 2026-11-28 22:26:55 rc=0
+== 03-packageA start 2026-11-28 22:26:55: <path> <path>
+   | box: step 03-packageA exit 0; wall 0.00 s; largest process RSS 4 MiB; scope memory.peak 7 MiB
+   | box: UDP sendto 1.1.1.1:53 -> Network is unreachable
+   | package A matches docs/package-a.SHA256SUMS (36 files)
+== 03-packageA end 2026-11-28 22:26:55 rc=0
+== 03b-smoothing start 2026-11-28 22:26:55: <path>
+   | box: step 03b-smoothing exit 0; wall 0.00 s; largest process RSS 3 MiB; scope memory.peak 7 MiB
+   | DirichletSmoothing: 9 vendored files match SOURCE-SHA256SUMS
+== 03b-smoothing end 2026-11-28 22:26:55 rc=0
+== 04a-build start 2026-11-28 22:26:55: <path> build <path>
+   | box: step 04a-build exit 0; wall 1240.03 s; largest process RSS 82625 MiB; scope memory.peak 80775 MiB
+   | leanchecker: 270 of 270 modules accepted
+== 04a-build end 2026-11-28 22:47:35 rc=0
+== 04b-kernel-deps start 2026-11-28 22:47:35: <path> kernel-deps <path>
+   | box: step 04b-kernel-deps exit 0; wall 354.70 s; largest process RSS 6898 MiB; scope memory.peak 526 MiB
+   | bwrap-shim: netns interfaces ['lo']; connect 1.1.1.1:443 -> Permission denied; UDP sendto 1.1.1.1:53 -> Network is unreachable; cpus 4-15; write allowlist ['/tmp', '<path> '<path> '<path> '<path> '<path> '<path> '<path> '/dev']; /home not hidden (write-denied)
+   | leanchecker (dependencies): 154 of 154 modules accepted
+== 04b-kernel-deps end 2026-11-28 22:53:29 rc=0
+== 04c-kernel2 start 2026-11-28 22:53:29: <path> kernel2 <path>
+   | box: step 04c-kernel2 exit 0; wall 825.88 s; largest process RSS 821 MiB; scope memory.peak 1888 MiB
+   | lean4lean (second kernel) on the certificate data: 160 of 160 modules accepted
+== 04c-kernel2 end 2026-11-28 23:07:15 rc=0
+== 04d-modules start 2026-11-28 23:07:15: <path> modules <path>
+   | box: step 04d-modules exit 0; wall 5.00 s; largest process RSS 9149 MiB; scope memory.peak 771 MiB
+   | other: 0
+== 04d-modules end 2026-11-28 23:07:20 rc=0
+== 05-negative start 2026-11-28 23:07:20: env PACKAGE_A_DIR=<path> <path> <path>
+   | box: step 05-negative exit 0; wall 414.15 s; largest process RSS 12240 MiB; scope memory.peak 2519 MiB
+   | NEGATIVE TESTS PASSED
+== 05-negative end 2026-11-28 23:14:15 rc=0
+== 06a-scan start 2026-11-28 23:14:15: python3 -I <path> <path> <path> <path>
+   | box: step 06a-scan exit 0; wall 11.50 s; largest process RSS 17 MiB; scope memory.peak 12 MiB
+== 06a-scan end 2026-11-28 23:14:26 rc=0
+== 06b-diff start 2026-11-28 23:14:26: bash -c '<path> '<path> > '<path>
+   | box: step 06b-diff exit 0; wall 0.14 s; largest process RSS 6 MiB; scope memory.peak 11 MiB
+   | box: connect ('140.82.112.3', 443) -> Permission denied
+== 06b-diff end 2026-11-28 23:14:26 rc=0
+== 07-regen start 2026-11-28 23:14:26: bash -c G=$(mktemp -d); '<path> "$G" | tail -3; rc=${PIPESTATUS[0]}; rm -rf "$G"; exit $rc
+   | box: step 07-regen exit 0; wall 54.31 s; largest process RSS 68 MiB; scope memory.peak 139 MiB
+   | regenerated data: 162 files, byte-identical to code/J2Cert/Data/
+== 07-regen end 2026-11-28 23:15:21 rc=0
+== 08-pins start 2026-11-28 23:15:21: python3 -I <path> <path>
+   | box: step 08-pins exit 0; wall 0.03 s; largest process RSS 11 MiB; scope memory.peak 12 MiB
+== 08-pins end 2026-11-28 23:15:21 rc=0
+SECOND-MACHINE GATE COMPLETION: ALL STEPS PASSED
